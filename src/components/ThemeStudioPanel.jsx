@@ -208,7 +208,7 @@ export function ThemeStudioPanel({ draft, setDraft, onReset }) {
                     </label>
                     <div className="theme-studio__brand-meta">
                       <div className="theme-studio__brand-meta-row">
-                        <CopyHexButton label={`${hex} brand`} hex={hex} />
+                        <CopyHexButton label={`Brand color ${hex}`} hex={hex} />
                       </div>
                       <input
                         className="theme-studio__input theme-studio__input--label"

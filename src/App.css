@@ -129,13 +129,28 @@
 .app__preview-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.5rem;
+  gap: 0.35rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.35rem;
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.75rem;
   color: var(--color-brand-strong);
   background: var(--color-brand-subtle);
   border: 1px solid color-mix(in srgb, var(--color-brand) 22%, var(--color-border));
+}
+
+.app__preview-pill-swatch {
+  flex-shrink: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--color-brand);
+  border: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.25);
+}
+
+.app__preview-pill-text {
+  line-height: 1.2;
 }
 
 .app__preview-dot {
