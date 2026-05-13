@@ -134,7 +134,8 @@
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.75rem;
-  color: var(--color-brand-strong);
+  /* brand-strong on brand-subtle can match (dark scheme / low-L brands) — use body text for contrast */
+  color: var(--color-text-primary);
   background: var(--color-brand-subtle);
   border: 1px solid color-mix(in srgb, var(--color-brand) 22%, var(--color-border));
 }

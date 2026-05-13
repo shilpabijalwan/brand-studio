@@ -75,15 +75,26 @@
     --color-surface-footer: hsl(222 16% 12%);
     --color-surface-card: hsl(222 16% 16%);
 
+    /* Text on large light “brand” panels in dark UI — not for solid saturated CTAs (see Button.css). */
     --color-on-brand: hsl(222 18% 8%);
-    --color-brand-muted: hsl(
-      var(--brand-hue) calc(var(--brand-saturation) - 10%) calc(var(--brand-lightness) + 8%)
-    );
-    --color-brand-subtle: hsl(
-      var(--brand-hue) calc(var(--brand-saturation) - 15%) calc(var(--brand-lightness) - 6%)
-    );
+    /* Muted / subtle: brand wash on card — same hue family as primary, not a separate pastel. */
+    --color-brand-muted: color-mix(in srgb, var(--color-brand) 24%, var(--color-surface-card));
+    --color-brand-subtle: color-mix(in srgb, var(--color-brand) 38%, var(--color-surface-card));
     --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.35);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.35), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
     --shadow-lg: 0 20px 40px -12px hsl(0 0% 0% / 0.45);
+  }
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-brand-muted: hsl(
+        var(--brand-hue) calc(var(--brand-saturation) - 35%) calc(var(--brand-lightness) - 14%)
+      );
+      --color-brand-subtle: hsl(
+        var(--brand-hue) calc(var(--brand-saturation) - 28%) calc(var(--brand-lightness) - 10%)
+      );
+    }
   }
 }

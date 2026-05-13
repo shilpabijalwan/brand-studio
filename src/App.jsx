@@ -58,6 +58,11 @@ export default function App() {
     [draft.brands, draft.activeBrandId],
   )
 
+  const activeBrandIdx = draft.brands.findIndex((b) => b.id === draft.activeBrandId)
+  const previewPillLabel = activeBrand
+    ? `${activeBrand.label}${activeBrandIdx >= 0 ? ` ${activeBrandIdx + 1}` : ''}`
+    : '—'
+
   const ramp = useMemo(
     () => (activeBrand ? getBrandRampCodes(activeBrand, prefersDark) : null),
     [activeBrand, prefersDark],
@@ -92,7 +97,7 @@ export default function App() {
                   <p className="app__preview-sub">
                     <span className="app__preview-pill">
                       <span className="app__preview-pill-swatch" aria-hidden="true" />
-                      <span className="app__preview-pill-text">{activeBrand?.label ?? '—'}</span>
+                      <span className="app__preview-pill-text">{previewPillLabel}</span>
                     </span>
                     <span className="app__preview-dot" aria-hidden="true">
                       ·
