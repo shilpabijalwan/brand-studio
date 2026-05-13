@@ -152,6 +152,7 @@ export function ThemeStudioPanel({ draft, setDraft, onReset }) {
           >
             {draft.brands.map((b, index) => {
               const active = draft.activeBrandId === b.id
+              const tabHex = hslNumbersToHex(b.hue, b.saturation, b.lightness)
               return (
                 <button
                   key={b.id}
@@ -161,8 +162,11 @@ export function ThemeStudioPanel({ draft, setDraft, onReset }) {
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-label={`${b.label}, ${tabHex}`}
                   id={`${formId}-tab-${b.id}`}
-                  className={`theme-studio__tab${active ? ' theme-studio__tab--active' : ''}`}
+                  className={`theme-studio__tab theme-studio__tab--swatch-only${
+                    active ? ' theme-studio__tab--active' : ''
+                  }`}
                   onClick={() => setDraft((prev) => ({ ...prev, activeBrandId: b.id }))}
                   onKeyDown={(e) => onTabKeyDown(e, index)}
                 >
@@ -172,7 +176,6 @@ export function ThemeStudioPanel({ draft, setDraft, onReset }) {
                       backgroundColor: `hsl(${b.hue} ${b.saturation}% ${b.lightness}%)`,
                     }}
                   />
-                  <span className="theme-studio__tab-label">{b.label}</span>
                 </button>
               )
             })}
@@ -191,9 +194,7 @@ export function ThemeStudioPanel({ draft, setDraft, onReset }) {
                 >
                   <div className="theme-studio__brand-card-top">
                     <label className="theme-studio__picker-hit" htmlFor={`${formId}-brand-${b.id}-color`}>
-                      <span className="theme-studio__visually-hidden">
-                        Main color for preset {b.id}
-                      </span>
+                      <span className="theme-studio__visually-hidden">Main color for this preset</span>
                       <input
                         id={`${formId}-brand-${b.id}-color`}
                         className="theme-studio__picker theme-studio__picker--hero"
@@ -207,20 +208,19 @@ export function ThemeStudioPanel({ draft, setDraft, onReset }) {
                     </label>
                     <div className="theme-studio__brand-meta">
                       <div className="theme-studio__brand-meta-row">
-                        <code className="theme-studio__code">{b.id}</code>
-                        <CopyHexButton label={`Brand ${b.id}`} hex={hex} />
+                        <CopyHexButton label={`${hex} brand`} hex={hex} />
                       </div>
                       <input
                         className="theme-studio__input theme-studio__input--label"
                         type="text"
                         value={b.label}
                         onChange={(e) => updateBrand(b.id, { label: e.target.value }, setDraft)}
-                        aria-label={`Display name for ${b.id}`}
+                        aria-label="Display name for this preset"
                       />
                     </div>
                   </div>
 
-                  <div className="theme-studio__sliders" aria-label={`HSL fine tune for ${b.id}`}>
+                  <div className="theme-studio__sliders" aria-label={`HSL fine tune for ${hex}`}>
                     <div className="theme-studio__slider-row">
                       <label className="theme-studio__slider-label" htmlFor={`${formId}-brand-${b.id}-h`}>
                         Hue

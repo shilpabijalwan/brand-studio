@@ -271,7 +271,8 @@
 }
 
 .app__mini-copy:hover {
-  color: var(--color-brand-strong);
+  /* brand-strong on brand-subtle can wash out (dark scheme / low-L brands); text token stays readable */
+  color: var(--color-text-primary);
   border-color: color-mix(in srgb, var(--color-brand) 35%, var(--color-border));
   background: var(--color-brand-subtle);
 }
