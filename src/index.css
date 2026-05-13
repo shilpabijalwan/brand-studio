@@ -1,0 +1,37 @@
+/* Global design tokens live in branding.css (imported first). */
+@import './styles/branding.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@supports (background: color-mix(in srgb, white 50%, black)) {
+  body {
+    background-image: radial-gradient(
+      ellipse 100% 70% at 50% -15%,
+      color-mix(in srgb, var(--color-brand) 14%, var(--color-surface-page)),
+      var(--color-surface-page) 52%
+    );
+  }
+}
+
+/* Full-height column so the footer can sit at the bottom of the viewport. */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

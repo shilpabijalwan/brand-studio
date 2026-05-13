@@ -1,0 +1,333 @@
+/* -------------------------------------------------------------------------- */
+/* App shell                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* Space for fixed footer so content is not covered */
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.app__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Intro                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.app__intro {
+  margin: 0 0 2rem;
+  max-width: 40rem;
+}
+
+.app__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-strong);
+}
+
+.app__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.app__lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Two-column dashboard                                                       */
+/* -------------------------------------------------------------------------- */
+
+.app__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .app__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: 1.75rem 2rem;
+  }
+
+  .app__preview {
+    position: sticky;
+    top: calc(var(--header-height) + 1rem);
+  }
+}
+
+.app__workspace {
+  min-width: 0;
+}
+
+.app__preview {
+  min-width: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Preview card                                                               */
+/* -------------------------------------------------------------------------- */
+
+.app__preview-card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.app__preview-head {
+  padding: 1.1rem 1.15rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface-page) 65%, var(--color-surface-card));
+}
+
+@supports not (background: color-mix(in srgb, white, black)) {
+  .app__preview-head {
+    background: var(--color-surface-page);
+  }
+}
+
+.app__preview-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.app__preview-sub {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.app__preview-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--color-brand-strong);
+  background: var(--color-brand-subtle);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 22%, var(--color-border));
+}
+
+.app__preview-dot {
+  opacity: 0.45;
+  user-select: none;
+}
+
+/* Continuous ramp strip */
+.app__ramp-strip {
+  display: flex;
+  height: 3.25rem;
+  margin: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app__ramp-segment {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.app__ramp-segment--brand {
+  background: var(--color-brand);
+}
+
+.app__ramp-segment--strong {
+  background: var(--color-brand-strong);
+}
+
+.app__ramp-segment--muted {
+  background: var(--color-brand-muted);
+}
+
+.app__ramp-segment--subtle {
+  background: var(--color-brand-subtle);
+}
+
+.app__ramp-segment:first-child {
+  border-radius: 0;
+}
+
+.app__ramp-segment:last-child {
+  border-radius: 0;
+}
+
+/* Token table */
+.app__table-wrap {
+  padding: 0 0.25rem;
+  overflow-x: auto;
+}
+
+.app__ramp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.app__ramp-table th,
+.app__ramp-table td {
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
+}
+
+.app__ramp-table th {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: transparent;
+}
+
+.app__ramp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.app__ramp-token {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.app__ramp-dot {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.2);
+}
+
+.app__ramp-dot--brand {
+  background: var(--color-brand);
+}
+
+.app__ramp-dot--strong {
+  background: var(--color-brand-strong);
+}
+
+.app__ramp-dot--muted {
+  background: var(--color-brand-muted);
+}
+
+.app__ramp-dot--subtle {
+  background: var(--color-brand-subtle);
+}
+
+.app__ramp-mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.app__ramp-mono--muted {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.app__mini-copy {
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  background: var(--color-surface-page);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.app__mini-copy:hover {
+  color: var(--color-brand-strong);
+  border-color: color-mix(in srgb, var(--color-brand) 35%, var(--color-border));
+  background: var(--color-brand-subtle);
+}
+
+.app__mini-copy:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.app__mini-copy--done {
+  color: var(--color-on-brand);
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+
+.app__preview-actions {
+  padding: 1rem 1.15rem 1.15rem;
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface-page) 45%, var(--color-surface-card));
+}
+
+@supports not (background: color-mix(in srgb, white, black)) {
+  .app__preview-actions {
+    background: var(--color-surface-card);
+  }
+}
+
+.app__preview-actions-label {
+  margin: 0 0 0.65rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.app__preview-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.app__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app__ramp-dot {
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "activeBrandId": "1",
+  "brands": [
+    { "id": "1", "label": "Color 1", "hue": 250, "saturation": 78, "lightness": 54 },
+    { "id": "2", "label": "Color 2", "hue": 12, "saturation": 82, "lightness": 52 },
+    { "id": "3", "label": "Color 3", "hue": 152, "saturation": 45, "lightness": 38 }
+  ],
+  "light": {
+    "textPrimary": "222 22% 14%",
+    "textMuted": "215 14% 42%",
+    "border": "214 16% 88%",
+    "surfacePage": "210 20% 98%",
+    "surfaceHeader": "0 0% 100%",
+    "surfaceFooter": "222 14% 96%",
+    "surfaceCard": "0 0% 100%",
+    "onBrand": "0 0% 100%"
+  },
+  "dark": {
+    "textPrimary": "210 20% 96%",
+    "textMuted": "215 14% 68%",
+    "border": "217 19% 24%",
+    "surfacePage": "222 18% 11%",
+    "surfaceHeader": "222 16% 14%",
+    "surfaceFooter": "222 16% 12%",
+    "surfaceCard": "222 16% 16%",
+    "onBrand": "222 18% 8%"
+  }
+}

@@ -1,0 +1,99 @@
+/* -------------------------------------------------------------------------- */
+/* Site footer                                                                */
+/* -------------------------------------------------------------------------- */
+
+.site-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin-top: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface-footer) 92%, var(--color-surface-page)) 0%,
+    var(--color-surface-footer) 100%
+  );
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+  box-shadow: 0 -6px 24px hsl(222 22% 14% / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-footer {
+    box-shadow: 0 -6px 24px hsl(0 0% 0% / 0.25);
+  }
+}
+
+@supports not (background: color-mix(in srgb, white, black)) {
+  .site-footer {
+    background: var(--color-surface-footer);
+    border-top-color: var(--color-border);
+  }
+}
+
+.site-footer__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.35rem 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer__copy {
+  margin: 0 0 0.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+}
+
+.site-footer__credit {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer__credit strong {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.site-footer__code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  /* Neutrals only — brand chips can disappear on some theme picks vs footer tint */
+  color: var(--color-text-primary);
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border);
+}
+
+.site-footer__accent {
+  position: absolute;
+  right: -3rem;
+  bottom: -3.5rem;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--color-brand) 55%, transparent),
+    var(--color-brand) 70%
+  );
+  opacity: 0.1;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+@supports not (background: color-mix(in srgb, white, black)) {
+  .site-footer__accent {
+    background: var(--color-brand);
+  }
+}

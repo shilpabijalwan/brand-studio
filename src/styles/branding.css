@@ -1,0 +1,89 @@
+/*
+ * =============================================================================
+ * BRANDING / DESIGN TOKENS
+ * =============================================================================
+ *
+ * Brand HSL tripod (--brand-hue, --brand-saturation, --brand-lightness) is set
+ * from React (see applyTheme.js + Theme studio). Defaults below match
+ * src/theme/defaultTheme.json so the first paint matches before JS runs.
+ *
+ * Brand ramp formulas use those three variables. Neutrals can be overridden
+ * inline from the studio; :root lists matching fallbacks.
+ *
+ * =============================================================================
+ */
+
+/* -----------------------------------------------------------------------------
+ * Default brand tripod — Theme studio overwrites these on the <html> element
+ * ----------------------------------------------------------------------------- */
+
+:root {
+  --brand-hue: 250;
+  --brand-saturation: 78%;
+  --brand-lightness: 54%;
+}
+
+/* -----------------------------------------------------------------------------
+ * Semantic colors — brand ramp from tripod; neutrals match defaultTheme.json
+ * ----------------------------------------------------------------------------- */
+
+:root {
+  --color-brand: hsl(var(--brand-hue) var(--brand-saturation) var(--brand-lightness));
+  --color-brand-strong: hsl(
+    var(--brand-hue) var(--brand-saturation) calc(var(--brand-lightness) - 8%)
+  );
+  --color-brand-muted: hsl(
+    var(--brand-hue) calc(var(--brand-saturation) - 18%) calc(var(--brand-lightness) + 32%)
+  );
+  --color-brand-subtle: hsl(
+    var(--brand-hue) calc(var(--brand-saturation) - 25%) calc(var(--brand-lightness) + 38%)
+  );
+  --color-on-brand: hsl(0 0% 100%);
+
+  --color-text-primary: hsl(222 22% 14%);
+  --color-text-muted: hsl(215 14% 42%);
+  --color-border: hsl(214 16% 88%);
+
+  --color-surface-page: hsl(210 20% 98%);
+  --color-surface-header: hsl(0 0% 100%);
+  --color-surface-footer: hsl(222 14% 96%);
+  --color-surface-card: hsl(0 0% 100%);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --shadow-sm: 0 1px 2px hsl(222 22% 14% / 0.05);
+  --shadow-md: 0 4px 6px -1px hsl(222 22% 14% / 0.07), 0 2px 4px -2px hsl(222 22% 14% / 0.05);
+  --shadow-lg: 0 20px 40px -12px hsl(222 22% 14% / 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --header-height: 64px;
+}
+
+/* -----------------------------------------------------------------------------
+ * Dark mode — brand-muted / subtle tuned for dark surfaces; neutrals from studio in JS
+ * ----------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text-primary: hsl(210 20% 96%);
+    --color-text-muted: hsl(215 14% 68%);
+    --color-border: hsl(217 19% 24%);
+
+    --color-surface-page: hsl(222 18% 11%);
+    --color-surface-header: hsl(222 16% 14%);
+    --color-surface-footer: hsl(222 16% 12%);
+    --color-surface-card: hsl(222 16% 16%);
+
+    --color-on-brand: hsl(222 18% 8%);
+    --color-brand-muted: hsl(
+      var(--brand-hue) calc(var(--brand-saturation) - 10%) calc(var(--brand-lightness) + 8%)
+    );
+    --color-brand-subtle: hsl(
+      var(--brand-hue) calc(var(--brand-saturation) - 15%) calc(var(--brand-lightness) - 6%)
+    );
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.35);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.35), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 20px 40px -12px hsl(0 0% 0% / 0.45);
+  }
+}
